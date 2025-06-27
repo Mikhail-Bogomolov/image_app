@@ -26,7 +26,8 @@
 ## Установка и запуск
 
 *. Если у вас не усатановлен python, можете скачать:\
-[готовый исполняемый файл](https://gitlab.com/Vickoup/image_app/-/raw/main/image_app.exe)
+ [готовый исполняемый файл](https://gitlab.com/Vickoup/image_app/-/raw/main/image_app.exe)\
+Если система блокирует файл, нажмите правой кнопкой мыши по нему -> свойства -> снизу будет "разрешить", надо поставить галочку.
 1. Если у вас установлен git, выполните
    ```bash
    git clone https://gitlab.com/Vickoup/image_app.git
