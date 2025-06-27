@@ -30,7 +30,7 @@
    git clone https://gitlab.com/Vickoup/image_app.git
    cd image_app
 2. Если не используете git, скачайте ZIP\
-   [Скачать архив](image_app-maser.zip)
+   [Скачать архив](https://gitlab.com/Vickoup/image_app/-/blob/main/image_app-master.zip)
 3. Установите зависимости\
 Убедитесь, что у вас есть файл requirements.txt. Если он есть, выполните в терминале:
    ```bash
