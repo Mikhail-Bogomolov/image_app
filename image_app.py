@@ -173,14 +173,17 @@ class ImageEditorApp(QWidget):
             self.drawing_mode = False
             QMessageBox.information(self, "Режим рисования",
                                     "Режиим рисования отключен, тк не был использован")
+        QMessageBox.information(self, "камера",
+                                "Нажмите на пробел для снимка, или на ESC чтобы выйти")
 
         while True:
+
             ret, frame = cap.read()
             if not ret:
                 QMessageBox.critical(self, "Ошибка", "Не удалось получить кадр с камеры")
                 break
 
-            cv2.imshow('Камера - нажмите Пробел для снимка, ESC для отмены', frame)
+            cv2.imshow('Press SPACE to make a photo, or ESC to cancel', frame)
             key = cv2.waitKey(1)
             key_space = 32  # Пробел
             if key == key_space:
