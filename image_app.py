@@ -19,6 +19,7 @@ class ImageEditorApp(QWidget):
     def __init__(self):
         super().__init__()
         self.image = None
+        self.channel_selected = False
         self.init_ui()
         self.points = []
         self.drawing_mode = False
@@ -203,12 +204,15 @@ class ImageEditorApp(QWidget):
             self.drawing_mode = False
             QMessageBox.information(self, "Режим рисования",
                                     "Режиим рисования отключен, тк не был использован")
+        if hasattr(self, 'channel_selected') and self.channel_selected:
+            # Если канал уже выбран, возвращаемся к оригинальному изображению
+            self.image = self.original_image.copy()
 
         try:
             b, g, r = cv2.split(self.image)
 
             if channel == 'r':
-                channel_image = cv2.merge([np.zeros_like(r), np.zeros_like(g), r])
+                channel_image = cv2.merge([np.zeros_like(b), np.zeros_like(g), r])
             elif channel == 'g':
                 channel_image = cv2.merge([np.zeros_like(b), g, np.zeros_like(r)])
             elif channel == 'b':
@@ -217,6 +221,7 @@ class ImageEditorApp(QWidget):
                 return
 
             self.image = channel_image
+            self.channel_selected =True
             self.update_display()
         except Exception as e:
             QMessageBox.critical(self, "Ошибка", f"Ошибка обработки канала: {str(e)}")
