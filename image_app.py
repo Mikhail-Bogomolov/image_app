@@ -207,7 +207,7 @@ class ImageEditorApp(QWidget):
             self.drawing_mode = False
             QMessageBox.information(self, "Режим рисования",
                                     "Режиим рисования отключен, тк не был использован")
-        if hasattr(self, 'channel_selected') and self.channel_selected:
+        if self.channel_selected:
             # Если канал уже выбран, возвращаемся к оригинальному изображению
             self.image = self.original_image.copy()
 
@@ -352,7 +352,7 @@ class ImageEditorApp(QWidget):
         QMessageBox.information(self, "Готово", "Прямоугольник успешно нарисован!")
 
     def draw_rectangle_from_points(self):
-        """Обраюотчик режима рисовния"""
+        """Обработчик режима рисовния"""
         if self.image is None:
             QMessageBox.warning(self, "Предупреждение", "Сначала загрузите изображение")
             return
